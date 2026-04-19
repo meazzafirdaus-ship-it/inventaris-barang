@@ -1,0 +1,43 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\User;
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+
+class DatabaseSeeder extends Seeder
+{
+    use WithoutModelEvents;
+
+    /**
+     * Seed the application's database.
+     */
+    public function run(): void
+    {
+        // User::factory(10)->create();
+
+        User::factory()->create([
+            'name' => 'Test User',
+            'email' => 'test@example.com',
+        ]);
+
+        // Tambahan user login untuk memastikan kredensial tersedia
+        User::factory()->create([
+            'name' => 'Meazza Firdaus',
+            'email' => 'meazza.firdaus@gmail.com',
+            'password' => bcrypt('password'),
+        ]);
+
+        // Tambahan akun admin agar bisa login langsung dengan kredensial ini
+        User::factory()->create([
+            'name' => 'Admin',
+            'email' => 'admin@gmail.com',
+            'password' => bcrypt('password'),
+        ]);
+
+        $this->call([
+            ItemSeeder::class,
+        ]);
+    }
+}
